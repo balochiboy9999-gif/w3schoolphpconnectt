@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W3Schools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- GLOBAL STYLES --- */
+        body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #1D2A35; color: white; }
+        
+        /* 1. TOP WHITE NAVBAR */
+        .w3-top { 
+            background-color: #fff; 
+            color: #000; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 0 20px; 
+            height: 60px; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        }
+        .w3-left-section { display: flex; align-items: center; gap: 20px; }
+        .w3-logo { font-size: 24px; font-weight: 700; text-decoration: none; color: #000; display: flex; align-items: center; gap: 10px; }
+        .w3-logo i { color: #04AA6D; font-size: 35px; }
+        
+        .nav-link { text-decoration: none; color: #000; font-size: 16px; padding: 18px 10px; }
+        .nav-link:hover { background-color: #f1f1f1; }
+        
+        /* Search Bar Styling */
+        .search-container { position: relative; margin-left: 10px; }
+        .search-container input { border: 1px solid #ccc; border-radius: 20px; padding: 8px 15px; width: 150px; outline: none; }
+        .search-container i { position: absolute; right: 10px; top: 10px; color: #555; }
+
+        .btn-login { background-color: #04AA6D; color: white; border-radius: 20px; padding: 8px 25px; text-decoration: none; font-weight: bold; }
+
+        /* 2. DARK SUB-NAV */
+        .w3-subnav { background-color: #282A35; display: flex; overflow-x: auto; padding: 0 10px; }
+        .w3-subnav a { color: #fff; text-decoration: none; padding: 12px 15px; font-size: 15px; }
+        .w3-subnav a.active { background-color: #04AA6D; }
+
+        /* 3. SIDEBAR & CONTENT LAYOUT */
+        .main-wrapper { display: flex; }
+        
+        .left-sidebar { 
+            width: 240px; 
+            background-color: #1D2A35; 
+            border-right: 1px solid #38444d; 
+            height: calc(100vh - 110px); 
+            overflow-y: auto; 
+            padding-top: 10px; 
+            flex-shrink: 0; 
+        }
+        .left-sidebar h2 { font-size: 16px; padding: 15px 20px 5px 20px; color: #fff; text-transform: uppercase; margin: 0; }
+        .left-sidebar a { display: block; color: #ddd; text-decoration: none; padding: 6px 20px; font-size: 14px; }
+        .left-sidebar a:hover { background-color: #38444d; color: #fff; }
+        .left-sidebar a.active { background-color: #04AA6D; color: #fff; }
+
+        .content-main { flex-grow: 1; padding: 30px 40px; max-width: 1100px; }
+        h1 { font-size: 40px; margin-top: 0; }
+
+        /* 4. THE CODE EDITOR BOX */
+        .example-container { background-color: #E7E9EB; color: #000; padding: 20px; border-radius: 5px; margin-top: 20px; }
+        .example-header { font-size: 20px; margin-bottom: 10px; font-weight: bold; }
+        
+        .code-window {
+            background-color: #15202B; /* Dark editor background */
+            color: #d1d1d1;
+            padding: 20px;
+            border-left: 5px solid #04AA6D;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: pre; 
+            overflow-x: auto;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* Syntax Coloring */
+        .s-comment { color: #6a9955; }
+        .s-php { color: #ff7b72; font-weight: bold; }
+        .s-str { color: #ce9178; }
+        .s-keyword { color: #c586c0; }
+    </style>
+</head>
+<body>
+
+    <header class="w3-top">
+        <div class="w3-left-section">
+            <a href="#" class="w3-logo"><i class="fa-solid fa-code"></i> Schools</a>
+            <a href="#" class="nav-link">Tutorials <i class="fa fa-caret-down"></i></a>
+            <a href="#" class="nav-link">References <i class="fa fa-caret-down"></i></a>
+            <a href="#" class="nav-link">Exercises <i class="fa fa-caret-down"></i></a>
+            <div class="search-container">
+                <input type="text" placeholder="Search...">
+                <i class="fa fa-search"></i>
+            </div>
+        </div>
+        <a href="#" class="btn-login">Log in</a>
+    </header>
+
+    <nav class="w3-subnav">
+        <a href="#">HTML</a><a href="#">CSS</a><a href="#">JAVASCRIPT</a><a href="#">SQL</a><a href="#">PYTHON</a><a href="#" class="active">PHP</a><a href="#">BOOTSTRAP</a><a href="#">JAVA</a>
+    </nav>
+
+    <div class="main-wrapper">
+        <aside class="left-sidebar">
+            <h2>MySQL Database</h2>
+            <a href="#">MySQL Database</a>
+            <a href="#">MySQL Connect</a>
+            <a href="#">MySQL Create DB</a>
+            <a href="#">MySQL Create Table</a>
+            <a href="#">MySQL Insert Data</a>
+            <a href="#">MySQL Get Last ID</a>
+            <a href="#">MySQL Insert Multiple</a>
+            <a href="#">MySQL Prepared</a>
+            <a href="#">MySQL Select Data</a>
+            <a href="#">MySQL Where</a>
+            <a href="#">MySQL Order By</a>
+            <a href="#">MySQL Delete Data</a>
+            <a href="#">MySQL Update Data</a>
+            <a href="#">MySQL Limit Data</a>
+            <a href="#" class="active">User Management Project</a>
+        </aside>
+
+        <main class="content-main">
+            <h1>PHP Connect to MySQL</h1>
+            <p style="color: #bbb;">Below is every line of the code you provided for the User Management system.</p>
+
+            <div class="example-container">
+                <div class="example-header">PHP Connect to MySQL:</div>
+                <div class="code-window">
+<span class="s-comment">//db</span>
+<span class="s-php">&lt;?php</span>
+<span class="s-keyword">$host</span> = <span class="s-str">'localhost'</span>;
+<span class="s-keyword">$user</span> = <span class="s-str">'root'</span>;
+<span class="s-keyword">$password</span> = <span class="s-str">''</span>; <span class="s-comment">// Default for XAMPP</span>
+<span class="s-keyword">$database</span> = <span class="s-str">'usres_db'</span>;
+
+<span class="s-keyword">$conn</span> = <span class="s-keyword">new</span> mysqli(<span class="s-keyword">$host</span>, <span class="s-keyword">$user</span>, <span class="s-keyword">$password</span>, <span class="s-keyword">$database</span>);
+
+<span class="s-comment">// Check connection</span>
+<span class="s-keyword">if</span> (<span class="s-keyword">$conn</span>->connect_error) {
+  <span class="s-keyword">die</span>(<span class="s-str">"Connection failed: "</span> . <span class="s-keyword">$conn</span>->connect_error);
+}
+<span class="s-php">?&gt;</span>
+
+<span class="s-comment">//head</span>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;User Management&lt;/title&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  <span class="s-comment">&lt;!-- Bootstrap 5 CSS CDN --&gt;</span>
+  &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4"&gt;
+  &lt;div class="container"&gt;
+    &lt;a class="navbar-brand" href="../pages/read.php"&gt;User CRUD&lt;/a&gt;
+    &lt;div&gt;
+      &lt;a href="../pages/create.php" class="btn btn-outline-light btn-sm"&gt;Add New User&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
+&lt;div class="container"&gt;
+
+<span class="s-comment">//foot</span>
+
+&lt;/div&gt; <span class="s-comment">&lt;!-- end container --&gt;</span>
+&lt;footer class="bg-light text-center mt-4 py-3"&gt;
+  &lt;small&gt;&amp;copy; <span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> date(<span class="s-str">"Y"</span>); <span class="s-php">?&gt;</span> User Management System&lt;/small&gt;
+&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+<span class="s-comment">//read</span>
+<span class="s-php">&lt;?php</span>
+<span class="s-comment">// Include header and database connection</span>
+<span class="s-keyword">include</span>(<span class="s-str">'../includes/header.php'</span>);
+<span class="s-keyword">include</span>(<span class="s-str">'../config/db.php'</span>);
+
+<span class="s-comment">// Fetch all users</span>
+<span class="s-keyword">$sql</span> = <span class="s-str">"SELECT * FROM usres"</span>;
+<span class="s-keyword">$result</span> = <span class="s-keyword">$conn</span>->query(<span class="s-keyword">$sql</span>);
+
+<span class="s-keyword">echo</span> <span class="s-str">"&lt;h2 class='mb-4'&gt;All Users&lt;/h2&gt;"</span>;
+
+<span class="s-keyword">if</span> (<span class="s-keyword">$result</span> &amp;&amp; <span class="s-keyword">$result</span>->num_rows &gt; 0) {
+
+  <span class="s-keyword">echo</span> <span class="s-str">"&lt;table class='table table-bordered'&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;ID&lt;/th&gt;
+      &lt;th&gt;First Name&lt;/th&gt;
+      &lt;th&gt;Last Name&lt;/th&gt;
+      &lt;th&gt;Sex&lt;/th&gt;
+      &lt;th&gt;Date of Birth&lt;/th&gt;
+      &lt;th&gt;Address&lt;/th&gt;
+      &lt;th&gt;Actions&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;"</span>;
+
+  <span class="s-keyword">while</span> (<span class="s-keyword">$row</span> = <span class="s-keyword">$result</span>->fetch_assoc()) {
+    <span class="s-keyword">echo</span> <span class="s-str">"&lt;tr&gt;
+      &lt;td&gt;"</span> . <span class="s-keyword">$row</span>[<span class="s-str">'ID'</span>] . <span class="s-str">"&lt;/td&gt;
+      &lt;td&gt;"</span> . htmlspecialchars(<span class="s-keyword">$row</span>[<span class="s-str">'FirstName'</span>]) . <span class="s-str">"&lt;/td&gt;
+      &lt;td&gt;"</span> . htmlspecialchars(<span class="s-keyword">$row</span>[<span class="s-str">'LastName'</span>]) . <span class="s-str">"&lt;/td&gt;
+      &lt;td&gt;"</span> . htmlspecialchars(<span class="s-keyword">$row</span>[<span class="s-str">'Sex'</span>]) . <span class="s-str">"&lt;/td&gt;
+      &lt;td&gt;"</span> . htmlspecialchars(<span class="s-keyword">$row</span>[<span class="s-str">'Date_of_birth'</span>]) . <span class="s-str">"&lt;/td&gt;
+      &lt;td&gt;"</span> . nl2br(htmlspecialchars(<span class="s-keyword">$row</span>[<span class="s-str">'Address'</span>])) . <span class="s-str">"&lt;/td&gt;
+      &lt;td&gt;
+        &lt;a href='update.php?id="</span> . <span class="s-keyword">$row</span>[<span class="s-str">'ID'</span>] . <span class="s-str">"' class='btn btn-warning btn-sm'&gt;Edit&lt;/a&gt;
+        &lt;a href='delete.php?id="</span> . <span class="s-keyword">$row</span>[<span class="s-str">'ID'</span>] . <span class="s-str">"' class='btn btn-danger btn-sm'&gt;Delete&lt;/a&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;"</span>;
+  }
+
+  <span class="s-keyword">echo</span> <span class="s-str">"&lt;/tbody&gt;&lt;/table&gt;"</span>;
+
+} <span class="s-keyword">else</span> {
+  <span class="s-keyword">echo</span> <span class="s-str">"&lt;p&gt;No users found.&lt;/p&gt;"</span>;
+}
+
+<span class="s-keyword">$conn</span>->close();
+<span class="s-php">?&gt;</span>
+<span class="s-php">&lt;?php</span> <span class="s-keyword">include</span>(<span class="s-str">'../includes/footer.php'</span>); <span class="s-php">?&gt;</span>
+
+<span class="s-comment">//create</span>
+<span class="s-php">&lt;?php</span>
+<span class="s-comment">// Include header and database connection</span>
+<span class="s-keyword">include</span>(<span class="s-str">'../includes/header.php'</span>);
+<span class="s-keyword">include</span>(<span class="s-str">'../config/db.php'</span>);
+
+<span class="s-comment">// Define variables and initialize with empty values</span>
+<span class="s-keyword">$firstName</span> = <span class="s-keyword">$lastName</span> = <span class="s-keyword">$sex</span> = <span class="s-keyword">$dob</span> = <span class="s-keyword">$address</span> = <span class="s-str">""</span>;
+<span class="s-keyword">$firstName_err</span> = <span class="s-keyword">$lastName_err</span> = <span class="s-keyword">$sex_err</span> = <span class="s-keyword">$dob_err</span> = <span class="s-keyword">$address_err</span> = <span class="s-str">""</span>;
+
+<span class="s-keyword">if</span> (<span class="s-keyword">$_SERVER</span>[<span class="s-str">"REQUEST_METHOD"</span>] == <span class="s-str">"POST"</span>) {
+
+  <span class="s-comment">// Validate the input fields</span>
+  <span class="s-keyword">if</span> (empty(trim(<span class="s-keyword">$_POST</span>[<span class="s-str">"firstName"</span>] ?? <span class="s-str">""</span>))) {
+    <span class="s-keyword">$firstName_err</span> = <span class="s-str">"Please enter the first name."</span>;
+  } <span class="s-keyword">else</span> {
+    <span class="s-keyword">$firstName</span> = trim(<span class="s-keyword">$_POST</span>[<span class="s-str">"firstName"</span>]);
+  }
+
+  <span class="s-keyword">if</span> (empty(trim(<span class="s-keyword">$_POST</span>[<span class="s-str">"lastName"</span>] ?? <span class="s-str">""</span>))) {
+    <span class="s-keyword">$lastName_err</span> = <span class="s-str">"Please enter the last name."</span>;
+  } <span class="s-keyword">else</span> {
+    <span class="s-keyword">$lastName</span> = trim(<span class="s-keyword">$_POST</span>[<span class="s-str">"lastName"</span>]);
+  }
+
+  <span class="s-keyword">if</span> (empty(trim(<span class="s-keyword">$_POST</span>[<span class="s-str">"sex"</span>] ?? <span class="s-str">""</span>))) {
+    <span class="s-keyword">$sex_err</span> = <span class="s-str">"Please select the sex."</span>;
+  } <span class="s-keyword">else</span> {
+    <span class="s-keyword">$sex</span> = trim(<span class="s-keyword">$_POST</span>[<span class="s-str">"sex"</span>]);
+  }
+
+  <span class="s-keyword">if</span> (empty(trim(<span class="s-keyword">$_POST</span>[<span class="s-str">"dob"</span>] ?? <span class="s-str">""</span>))) {
+    <span class="s-keyword">$dob_err</span> = <span class="s-str">"Please enter the date of birth."</span>;
+  } <span class="s-keyword">else</span> {
+    <span class="s-keyword">$dob</span> = trim(<span class="s-keyword">$_POST</span>[<span class="s-str">"dob"</span>]);
+  }
+
+  <span class="s-keyword">if</span> (empty(trim(<span class="s-keyword">$_POST</span>[<span class="s-str">"address"</span>] ?? <span class="s-str">""</span>))) {
+    <span class="s-keyword">$address_err</span> = <span class="s-str">"Please enter the address."</span>;
+  } <span class="s-keyword">else</span> {
+    <span class="s-keyword">$address</span> = trim(<span class="s-keyword">$_POST</span>[<span class="s-str">"address"</span>]);
+  } 
+
+  <span class="s-comment">// If no errors, insert the data into the database</span>
+  <span class="s-keyword">if</span> (empty(<span class="s-keyword">$firstName_err</span>) &amp;&amp; empty(<span class="s-keyword">$lastName_err)</span> &amp;&amp; empty(<span class="s-keyword">$sex_err</span>) &amp;&amp; empty(<span class="s-keyword">$dob_err</span>) &amp;&amp; empty(<span class="s-keyword">$address_err</span>)) {
+
+    <span class="s-keyword">$sql</span> = <span class="s-str">"INSERT INTO usres (FirstName, LastName, Sex, Date_of_birth, Address) VALUES (?, ?, ?, ?, ?)"</span>;
+
+    <span class="s-keyword">if</span> (<span class="s-keyword">$stmt</span> = <span class="s-keyword">$conn</span>-&gt;prepare(<span class="s-keyword">$sql</span>)) {
+      <span class="s-keyword">$stmt</span>-&gt;bind_param(<span class="s-str">"sssss"</span>, <span class="s-keyword">$firstName</span>, <span class="s-keyword">$lastName</span>, <span class="s-keyword">$sex</span>, <span class="s-keyword">$dob</span>, <span class="s-keyword">$address</span>);
+
+      <span class="s-keyword">if</span> (<span class="s-keyword">$stmt</span>-&gt;execute()) {
+        <span class="s-keyword">echo</span> <span class="s-str">"&lt;div class='alert alert-success' role='alert'&gt;User added successfully!&lt;/div&gt;"</span>;
+      } <span class="s-keyword">else</span> {
+        <span class="s-keyword">echo</span> <span class="s-str">"&lt;div class='alert alert-danger' role='alert'&gt;Something went wrong. Please try again later.&lt;/div&gt;"</span>;
+      }
+
+      <span class="s-keyword">$stmt</span>-&gt;close();
+    }
+  }
+
+  <span class="s-comment">// Close the connection</span>
+  <span class="s-keyword">$conn</span>-&gt;close();
+}
+<span class="s-php">?&gt;</span>
+
+&lt;h2&gt;Add New User&lt;/h2&gt;
+
+&lt;form action="<span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> htmlspecialchars(<span class="s-keyword">$_SERVER</span>[<span class="s-str">"PHP_SELF"</span>]); <span class="s-php">?&gt;</span>" method="post"&gt;
+
+  &lt;div class="mb-3"&gt;
+    &lt;label for="firstName" class="form-label"&gt;First Name&lt;/label&gt;
+    &lt;input type="text" class="form-control" id="firstName" name="firstName" value="<span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> htmlspecialchars(<span class="s-keyword">$firstName</span>); <span class="s-php">?&gt;</span>"&gt;
+    &lt;span class="text-danger"&gt;<span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> <span class="s-keyword">$firstName_err</span>; <span class="s-php">?&gt;</span>&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class="mb-3"&gt;
+    &lt;label for="lastName" class="form-label"&gt;Last Name&lt;/label&gt;
+    &lt;input type="text" class="form-control" id="lastName" name="lastName" value="<span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> htmlspecialchars(<span class="s-keyword">$lastName</span>); <span class="s-php">?&gt;</span>"&gt;
+    &lt;span class="text-danger"&gt;<span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> <span class="s-keyword">$lastName_err</span>; <span class="s-php">?&gt;</span>&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class="mb-3"&gt;
+    &lt;label for="sex" class="form-label"&gt;Sex&lt;/label&gt;
+    &lt;select class="form-select" id="sex" name="sex"&gt;
+      &lt;option value="" disabled <span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> (<span class="s-keyword">$sex</span> === <span class="s-str">""</span>) ? <span class="s-str">"selected"</span> : <span class="s-str">""</span>; <span class="s-php">?&gt;</span>&gt;Select...&lt;/option&gt;
+      &lt;option value="Male" <span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> (<span class="s-keyword">$sex</span> == <span class="s-str">"Male"</span>) ? <span class="s-str">"selected"</span> : <span class="s-str">""</span>; <span class="s-php">?&gt;</span>&gt;Male&lt;/option&gt;
+      &lt;option value="Female" <span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> (<span class="s-keyword">$sex</span> == <span class="s-str">"Female"</span>) ? <span class="s-str">"selected"</span> : <span class="s-str">""</span>; <span class="s-php">?&gt;</span>&gt;Female&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;span class="text-danger"&gt;<span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> <span class="s-keyword">$sex_err</span>; <span class="s-php">?&gt;</span>&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class="mb-3"&gt;
+    &lt;label for="dob" class="form-label"&gt;Date of Birth&lt;/label&gt;
+    &lt;input type="date" class="form-control" id="dob" name="dob" value="<span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> htmlspecialchars(<span class="s-keyword">$dob</span>); <span class="s-php">?&gt;</span>"&gt;
+    &lt;span class="text-danger"&gt;<span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> <span class="s-keyword">$dob_err</span>; <span class="s-php">?&gt;</span>&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class="mb-3"&gt;
+    &lt;label for="address" class="form-label"&gt;Address&lt;/label&gt;
+    &lt;textarea class="form-control" id="address" name="address"&gt;<span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> htmlspecialchars(<span class="s-keyword">$address</span>); <span class="s-php">?&gt;</span>&lt;/textarea&gt;
+    &lt;span class="text-danger"&gt;<span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> <span class="s-keyword">$address_err</span>; <span class="s-php">?&gt;</span>&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;button type="submit" class="btn btn-primary"&gt;Add User&lt;/button&gt;
+&lt;/form&gt;
+
+<span class="s-php">&lt;?php</span> <span class="s-keyword">include</span>(<span class="s-str">'../includes/footer.php'</span>); <span class="s-php">?&gt;</span>
+
+<span class="s-comment">//delete</span>
+<span class="s-php">&lt;?php</span>
+<span class="s-comment">// Include header and database connection</span>
+<span class="s-keyword">include</span>(<span class="s-str">'../includes/header.php'</span>);
+<span class="s-keyword">include</span>(<span class="s-str">'../config/db.php'</span>);
+
+<span class="s-comment">// Check if the ID is passed via GET method</span>
+<span class="s-keyword">if</span> (isset(<span class="s-keyword">$_GET</span>[<span class="s-str">'id'</span>])) {
+
+  <span class="s-keyword">$id</span> = (int)<span class="s-keyword">$_GET</span>[<span class="s-str">'id'</span>];
+
+  <span class="s-comment">// Prepare the DELETE query</span>
+  <span class="s-keyword">$sql</span> = <span class="s-str">"DELETE FROM usres WHERE ID = ?"</span>;
+
+  <span class="s-keyword">if</span> (<span class="s-keyword">$stmt</span> = <span class="s-keyword">$conn</span>-&gt;prepare(<span class="s-keyword">$sql</span>)) {
+    <span class="s-keyword">$stmt</span>-&gt;bind_param(<span class="s-str">"i"</span>, <span class="s-keyword">$id</span>);
+
+    <span class="s-keyword">if</span> (<span class="s-keyword">$stmt</span>-&gt;execute()) {
+      <span class="s-keyword">echo</span> <span class="s-str">"&lt;div class='alert alert-success' role='alert'&gt;User deleted successfully!&lt;/div&gt;"</span>;
+      <span class="s-keyword">echo</span> <span class="s-str">"&lt;a href='read.php' class='btn btn-primary'&gt;Go back to User List&lt;/a&gt;"</span>;
+    } <span class="s-keyword">else</span> {
+      <span class="s-keyword">echo</span> <span class="s-str">"&lt;div class='alert alert-danger' role='alert'&gt;Something went wrong. Please try again later.&lt;/div&gt;"</span>;
+    }
+
+    <span class="s-keyword">$stmt</span>-&gt;close();
+  }
+
+} <span class="s-keyword">else</span> {
+  <span class="s-keyword">echo</span> <span class="s-str">"&lt;div class='alert alert-danger' role='alert'&gt;No user ID provided!&lt;/div&gt;"</span>;
+}
+
+<span class="s-keyword">$conn</span>-&gt;close();
+<span class="s-php">?&gt;</span>
+<span class="s-php">&lt;?php</span> <span class="s-keyword">include</span>(<span class="s-str">'../includes/footer.php'</span>); <span class="s-php">?&gt;</span>
+
+<span class="s-comment">//update</span>
+<span class="s-php">&lt;?php</span>
+<span class="s-comment">// Include header and database connection</span>
+<span class="s-keyword">include</span>(<span class="s-str">'../includes/header.php'</span>);
+<span class="s-keyword">include</span>(<span class="s-str">'../config/db.php'</span>);
+
+<span class="s-comment">// Check if the ID is passed via GET method</span>
+<span class="s-keyword">if</span> (isset(<span class="s-keyword">$_GET</span>[<span class="s-str">'id'</span>])) {
+  <span class="s-keyword">$id</span> = (int)<span class="s-keyword">$_GET</span>[<span class="s-str">'id'</span>];
+} <span class="s-keyword">else</span> {
+  <span class="s-keyword">echo</span> <span class="s-str">"&lt;div class='alert alert-danger' role='alert'&gt;No user ID provided!&lt;/div&gt;"</span>;
+  <span class="s-keyword">include</span>(<span class="s-str">'../includes/footer.php'</span>);
+  <span class="s-keyword">exit</span>;
+}
+
+<span class="s-comment">// Fetch the user details from the database</span>
+<span class="s-keyword">$sql</span> = <span class="s-str">"SELECT * FROM usres WHERE ID = ?"</span>;
+
+<span class="s-keyword">if</span> (<span class="s-keyword">$stmt</span> = <span class="s-keyword">$conn</span>-&gt;prepare(<span class="s-keyword">$sql</span>)) {
+  <span class="s-keyword">$stmt</span>-&gt;bind_param(<span class="s-str">"i"</span>, <span class="s-keyword">$id</span>);
+  <span class="s-keyword">$stmt</span>-&gt;execute();
+  <span class="s-keyword">$result</span> = <span class="s-keyword">$stmt</span>-&gt;get_result();
+
+  <span class="s-keyword">if</span> (<span class="s-keyword">$result</span>-&gt;num_rows == 1) {
+    <span class="s-keyword">$user</span> = <span class="s-keyword">$result</span>-&gt;fetch_assoc();
+  } <span class="s-keyword">else</span> {
+    <span class="s-keyword">echo</span> <span class="s-str">"&lt;div class='alert alert-danger' role='alert'&gt;User not found!&lt;/div&gt;"</span>;
+    <span class="s-keyword">include</span>(<span class="s-str">'../includes/footer.php'</span>);
+    <span class="s-keyword">exit</span>;
+  }
+
+  <span class="s-keyword">$stmt</span>-&gt;close();
+} <span class="s-keyword">else</span> {
+  <span class="s-keyword">echo</span> <span class="s-str">"&lt;div class='alert alert-danger' role='alert'&gt;Something went wrong. Please try again later.&lt;/div&gt;"</span>;
+  <span class="s-keyword">include</span>(<span class="s-str">'../includes/footer.php'</span>);
+  <span class="s-keyword">exit</span>;
+}
+
+<span class="s-comment">// Define variables and initialize with the user data</span>
+<span class="s-keyword">$firstName</span> = <span class="s-keyword">$user</span>[<span class="s-str">'FirstName'</span>];
+<span class="s-keyword">$lastName</span> = <span class="s-keyword">$user</span>[<span class="s-str">'LastName'</span>];
+<span class="s-keyword">$sex</span> = <span class="s-keyword">$user</span>[<span class="s-str">'Sex'</span>];
+<span class="s-keyword">$dob</span> = <span class="s-keyword">$user</span>[<span class="s-str">'Date_of_birth'</span>];
+<span class="s-keyword">$address</span> = <span class="s-keyword">$user</span>[<span class="s-str">'Address'</span>];
+
+<span class="s-keyword">if</span> (<span class="s-keyword">$_SERVER</span>[<span class="s-str">"REQUEST_METHOD"</span>] == <span class="s-str">"POST"</span>) {
+
+  <span class="s-keyword">$firstName</span> = trim(<span class="s-keyword">$_POST</span>[<span class="s-str">"firstName"</span>] ?? <span class="s-str">""</span>);
+  <span class="s-keyword">$lastName</span>  = trim(<span class="s-keyword">$_POST</span>[<span class="s-str">"lastName"</span>] ?? <span class="s-str">""</span>);
+  <span class="s-keyword">$sex</span>       = trim(<span class="s-keyword">$_POST</span>[<span class="s-str">"sex"</span>] ?? <span class="s-str">""</span>);
+  <span class="s-keyword">$dob</span>       = trim(<span class="s-keyword">$_POST</span>[<span class="s-str">"dob"</span>] ?? <span class="s-str">""</span>);
+  <span class="s-keyword">$address</span>   = trim(<span class="s-keyword">$_POST</span>[<span class="s-str">"address"</span>] ?? <span class="s-str">""</span>);
+
+  <span class="s-keyword">$sql</span> = <span class="s-str">"UPDATE usres SET FirstName = ?, LastName = ?, Sex = ?, Date_of_birth = ?, Address = ? WHERE ID = ?"</span>;
+
+  <span class="s-keyword">if</span> (<span class="s-keyword">$stmt</span> = <span class="s-keyword">$conn</span>-&gt;prepare(<span class="s-keyword">$sql</span>)) {
+    <span class="s-keyword">$stmt</span>-&gt;bind_param(<span class="s-str">"sssssi"</span>, <span class="s-keyword">$firstName</span>, <span class="s-keyword">$lastName</span>, <span class="s-keyword">$sex</span>, <span class="s-keyword">$dob</span>, <span class="s-keyword">$address</span>, <span class="s-keyword">$id</span>);
+
+    <span class="s-keyword">if</span> (<span class="s-keyword">$stmt</span>-&gt;execute()) {
+      <span class="s-keyword">echo</span> <span class="s-str">"&lt;div class='alert alert-success' role='alert'&gt;User updated successfully!&lt;/div&gt;"</span>;
+    } <span class="s-keyword">else</span> {
+      <span class="s-keyword">echo</span> <span class="s-str">"&lt;div class='alert alert-danger' role='alert'&gt;Something went wrong. Please try again later.&lt;/div&gt;"</span>;
+    }
+
+    <span class="s-keyword">$stmt</span>-&gt;close();
+  }
+}
+<span class="s-php">?&gt;</span>
+
+&lt;h2&gt;Edit User&lt;/h2&gt;
+
+&lt;form action="<span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> htmlspecialchars(<span class="s-keyword">$_SERVER</span>[<span class="s-str">"PHP_SELF"</span>] . <span class="s-str">"?id="</span> . <span class="s-keyword">$id</span>); <span class="s-php">?&gt;</span>" method="post"&gt;
+  &lt;div class="mb-3"&gt;
+    &lt;label for="firstName" class="form-label"&gt;First Name&lt;/label&gt;
+    &lt;input type="text" class="form-control" id="firstName" name="firstName" value="<span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> htmlspecialchars(<span class="s-keyword">$firstName</span>); <span class="s-php">?&gt;</span>"&gt;
+  &lt;/div&gt;
+
+  &lt;div class="mb-3"&gt;
+    &lt;label for="lastName" class="form-label"&gt;Last Name&lt;/label&gt;
+    &lt;input type="text" class="form-control" id="lastName" name="lastName" value="<span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> htmlspecialchars(<span class="s-keyword">$lastName</span>); <span class="s-php">?&gt;</span>"&gt;
+  &lt;/div&gt;
+
+  &lt;div class="mb-3"&gt;
+    &lt;label for="sex" class="form-label"&gt;Sex&lt;/label&gt;
+    &lt;select class="form-select" id="sex" name="sex"&gt;
+      &lt;option value="Male" <span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> (<span class="s-keyword">$sex</span> == <span class="s-str">"Male"</span>) ? <span class="s-str">"selected"</span> : <span class="s-str">""</span>; <span class="s-php">?&gt;</span>&gt;Male&lt;/option&gt;
+      &lt;option value="Female" <span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> (<span class="s-keyword">$sex</span> == <span class="s-str">"Female"</span>) ? <span class="s-str">"selected"</span> : <span class="s-str">""</span>; <span class="s-php">?&gt;</span>&gt;Female&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+
+  &lt;div class="mb-3"&gt;
+    &lt;label for="dob" class="form-label"&gt;Date of Birth&lt;/label&gt;
+    &lt;input type="date" class="form-control" id="dob" name="dob" value="<span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> htmlspecialchars(<span class="s-keyword">$dob</span>); <span class="s-php">?&gt;</span>"&gt;
+  &lt;/div&gt;
+
+  &lt;div class="mb-3"&gt;
+    &lt;label for="address" class="form-label"&gt;Address&lt;/label&gt;
+    &lt;textarea class="form-control" id="address" name="address"&gt;<span class="s-php">&lt;?php</span> <span class="s-keyword">echo</span> htmlspecialchars(<span class="s-keyword">$address</span>); <span class="s-php">?&gt;</span>&lt;/textarea&gt;
+  &lt;/div&gt;
+
+  &lt;button type="submit" class="btn btn-primary"&gt;Update User&lt;/button&gt;
+  &lt;a href="read.php" class="btn btn-secondary"&gt;Back&lt;/a&gt;
+&lt;/form&gt;
+
+<span class="s-php">&lt;?php</span>
+<span class="s-keyword">$conn</span>-&gt;close();
+<span class="s-keyword">include</span>(<span class="s-str">'../includes/footer.php'</span>);
+<span class="s-php">?&gt;</span>
+
+<span class="s-comment">//ind </span>
+<span class="s-php">&lt;?php</span>
+<span class="s-comment">// Simple redirect to the main list page</span>
+header(<span class="s-str">"Location: pages/read.php"</span>);
+<span class="s-keyword">exit</span>;
+<span class="s-php">?&gt;</span></div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
